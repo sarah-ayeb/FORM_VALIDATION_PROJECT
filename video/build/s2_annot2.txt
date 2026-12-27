@@ -1,1 +1,0 @@
-Suite test_email_validation.robot (onglet Text Edit)
