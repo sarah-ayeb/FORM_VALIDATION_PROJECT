@@ -1,0 +1,1 @@
+results/report.html - campagne complète : 41 tests, 40 PASS, 1 FAIL

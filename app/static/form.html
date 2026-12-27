@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Formulaire de contact - Démo locale</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="card">
+  <h1 id="form_title">Formulaire de contact</h1>
+  <p class="hint">Environnement local de test &mdash; les champs marqués * sont obligatoires.</p>
+
+  <div id="error_summary" class="summary" role="alert" hidden></div>
+
+  <form id="contact_form" action="/submit" method="post" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="first_name">Prénom *</label>
+        <input type="text" id="first_name" name="first_name" maxlength="50" autocomplete="off">
+        <span class="error" id="error_first_name"></span>
+      </div>
+      <div class="field">
+        <label for="last_name">Nom *</label>
+        <input type="text" id="last_name" name="last_name" maxlength="50" autocomplete="off">
+        <span class="error" id="error_last_name"></span>
+      </div>
+    </div>
+    <div class="field">
+      <label for="email">Email *</label>
+      <input type="text" id="email" name="email" maxlength="100" placeholder="nom@domaine.com" autocomplete="off">
+      <span class="error" id="error_email"></span>
+    </div>
+    <div class="field">
+      <label for="website">Site web (facultatif)</label>
+      <input type="text" id="website" name="website" maxlength="200" placeholder="https://www.exemple.com" autocomplete="off">
+      <span class="error" id="error_website"></span>
+    </div>
+    <div class="field">
+      <label for="subject">Sujet *</label>
+      <select id="subject" name="subject">
+        <option value="">-- Choisir un sujet --</option>
+        <option value="information">Demande d'information</option>
+        <option value="support">Support technique</option>
+        <option value="reclamation">Réclamation</option>
+        <option value="autre">Autre</option>
+      </select>
+      <span class="error" id="error_subject"></span>
+    </div>
+    <div class="field">
+      <label for="message">Message * <small>(10 à 1000 caractères)</small></label>
+      <textarea id="message" name="message" rows="5" maxlength="1000"></textarea>
+      <span class="error" id="error_message"></span>
+    </div>
+    <div class="buttons">
+      <button type="reset" id="reset_button" class="secondary">Réinitialiser</button>
+      <button type="submit" id="submit_button">Envoyer</button>
+    </div>
+  </form>
+</main>
+<script>
+  const CLIENT_VALIDATION = __CLIENT_VALIDATION__;
+  const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+  const URL_RE = /^https?:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(:\d{1,5})?(\/\S*)?$/;
+  const form = document.getElementById('contact_form');
+  const summary = document.getElementById('error_summary');
+
+  function clearErrors() {
+    document.querySelectorAll('.error').forEach(e => e.textContent = '');
+    document.querySelectorAll('.invalid').forEach(e => e.classList.remove('invalid'));
+    summary.hidden = true;
+    summary.textContent = '';
+  }
+
+  function validate() {
+    const v = id => document.getElementById(id).value.trim();
+    const errors = {};
+    if (!v('first_name')) errors.first_name = 'Le prénom est obligatoire.';
+    if (!v('last_name')) errors.last_name = 'Le nom est obligatoire.';
+    if (!v('email')) errors.email = "L'adresse email est obligatoire.";
+    else if (!EMAIL_RE.test(v('email'))) errors.email = "Format d'email invalide (exemple : nom@domaine.com).";
+    if (v('website') && !URL_RE.test(v('website'))) errors.website = 'URL invalide : elle doit commencer par http:// ou https://.';
+    if (!v('subject')) errors.subject = 'Veuillez choisir un sujet.';
+    const msg = v('message');
+    if (!msg) errors.message = 'Le message est obligatoire.';
+    else if (msg.length < 10 || msg.length > 1000) errors.message = 'Le message doit contenir entre 10 et 1000 caractères.';
+    return errors;
+  }
+
+  form.addEventListener('submit', (event) => {
+    if (!CLIENT_VALIDATION) return;          // validation déléguée au serveur
+    clearErrors();
+    const errors = validate();
+    const fields = Object.keys(errors);
+    if (fields.length) {
+      event.preventDefault();
+      fields.forEach(f => {
+        document.getElementById('error_' + f).textContent = errors[f];
+        document.getElementById(f).classList.add('invalid');
+      });
+      summary.textContent = fields.length + ' erreur(s) à corriger avant l\'envoi.';
+      summary.hidden = false;
+      document.getElementById(fields[0]).focus();
+    }
+  });
+
+  form.addEventListener('reset', clearErrors);
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+﻿Running suite 'Validation Formulaire' with 41 tests.
+==============================================================================
+.....F.......................local_ttfb = 5 ms (seuil 3000 ms)
+local_load = 113 ms (seuil 3000 ms)
+.public_ttfb = 232 ms (seuil 8000 ms)
+public_dom_content_loaded = 557 ms (seuil 8000 ms)
+public_load = 704 ms (seuil 8000 ms)
+.local_submit_response = 149.7 ms (seuil 2000 ms)
+.local_client_validation = 123.2 ms (seuil 2000 ms)
+.........
+------------------------------------------------------------------------------
+FAIL: Validation Formulaire.01 Formulaire Public.Test Email Validation.TC09B Email Avec Double Point Dans Le Domaine
+Text 'Error: Invalid email address' did not appear in 10 seconds.
+==============================================================================
+Run suite 'Validation Formulaire' with 41 tests in 1 minute 30 seconds 641 milliseconds.
+
+FAILED
+41 tests, 40 passed, 1 failed
+
+Output:  C:\Users\huavvei\projet sarah\form_validation_project\results\output.xml
+Log:     C:\Users\huavvei\projet sarah\form_validation_project\results\log.html
+Report:  C:\Users\huavvei\projet sarah\form_validation_project\results\report.html

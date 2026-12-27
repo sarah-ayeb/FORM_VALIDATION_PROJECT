@@ -1,0 +1,8 @@
+Formulaire local disponible sur http://127.0.0.1:8000/
+[server] "GET /health HTTP/1.1" 200 -
+[server] "GET / HTTP/1.1" 200 -
+[server] "GET /static/style.css HTTP/1.1" 200 -
+[server] "GET /favicon.ico HTTP/1.1" 404 -
+[server] "POST /submit HTTP/1.1" 200 -
+[server] "GET /static/style.css HTTP/1.1" 200 -
+[server] "GET /api/messages HTTP/1.1" 200 -

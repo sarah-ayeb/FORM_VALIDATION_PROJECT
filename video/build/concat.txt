@@ -1,0 +1,6 @@
+file 'C:/Users/huavvei/projet sarah/form_validation_project/video/build/seg_s0.mp4'
+file 'C:/Users/huavvei/projet sarah/form_validation_project/video/build/seg_s1.mp4'
+file 'C:/Users/huavvei/projet sarah/form_validation_project/video/build/seg_s2.mp4'
+file 'C:/Users/huavvei/projet sarah/form_validation_project/video/build/seg_s3.mp4'
+file 'C:/Users/huavvei/projet sarah/form_validation_project/video/build/seg_s4.mp4'
+file 'C:/Users/huavvei/projet sarah/form_validation_project/video/build/seg_s5.mp4'

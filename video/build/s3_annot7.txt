@@ -1,0 +1,1 @@
+SEC04 - XSS <script> : non exécuté, affiché comme texte
